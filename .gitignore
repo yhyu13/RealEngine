@@ -64,6 +64,10 @@ bin/tbbbind_2_0.dll
 bin/tbbbind_2_5.dll
 .DS_Store
 _Build
+node_modules
+.claude
+.kilo
+.kimi
 bin/ffx_fsr2_api
 bin/sycl8.dll
 bin/ur_adapter_level_zero.dll

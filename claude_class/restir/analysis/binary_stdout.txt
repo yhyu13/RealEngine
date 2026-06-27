@@ -1,0 +1,25 @@
+=============================================================
+  ReSTIR GI Educational Build - Standalone CMake Project
+=============================================================
+All stubs in source/. The real restir_gi.cpp + .h are byte-
+for-byte from the engine. This binary does not run GPU work;
+it instantiates the classes and prints what AddPass would do
+at runtime.
+
+[1] Constructing Renderer (stub) + ReSTIRGI / ReSTIRDI ...
+    ReSTIRGI  constructed at 0000009777D3FD50
+    ReSTIRDI  constructed at 0000009777D3FD21
+
+[2] Exercising the public API surface of ReSTIRGI ...
+    ReSTIRGI::AddPass returned RGHandle{index=0}
+    ReSTIRGI::GetOutputIrradianceSRV returned 0000000000000000 (stub returns nullptr)
+
+[3] Resolving a single full-res pixel through the resolve pass ...
+    Resolve pass would:
+    - Identify the 2x2 half-res reservoir quad via Bilinear filter
+    - Gather M, W, depth, normal, ray direction with one 4-tap fetch
+    - Compute custom weights (exp(-|d_d|) * dot(N, N'))
+    - Blend the 4 taps with the W-weighted bilinear weights
+    - Either pack to SH (Custom denoiser) or write linear radiance (NRD)
+
+[done] ReSTIR_Edu exited cleanly.
